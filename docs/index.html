@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Online - 营销工作台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">E</div>
+                <span>Earth Online</span>
+            </div>
+            <nav>
+                <div class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>概览</span>
+                </div>
+                <div class="nav-item" data-page="content">
+                    <span class="nav-icon">✍️</span>
+                    <span>内容生成</span>
+                </div>
+                <div class="nav-item" data-page="seo">
+                    <span class="nav-icon">🔍</span>
+                    <span>SEO分析</span>
+                </div>
+                <div class="nav-item" data-page="customers">
+                    <span class="nav-icon">👥</span>
+                    <span>客户管理</span>
+                </div>
+                <div class="nav-item" data-page="schedule">
+                    <span class="nav-icon">📅</span>
+                    <span>发布计划</span>
+                </div>
+                <div class="nav-item" data-page="advice">
+                    <span class="nav-icon">💡</span>
+                    <span>AI营销建议</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div style="margin-bottom:8px;">Earth Online v1.0</div>
+                <div style="font-size:11px;color:#86868b;">轻量营销工作台</div>
+                <div class="author-tag">
+                    <span>👤</span> 作者: pphy
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Toast Container -->
+            <div class="toast-container" id="toastContainer"></div>
+
+            <!-- ========== Dashboard ========== -->
+            <section class="page active" id="dashboard">
+                <div class="page-header">
+                    <h1>概览</h1>
+                    <p>今天的工作状态，一目了然</p>
+                </div>
+
+                <!-- 实时监控状态条 -->
+                <div class="monitor-status-bar">
+                    <div class="monitor-status-item">
+                        <div class="monitor-dot live"></div>
+                        <span>系统运行正常</span>
+                    </div>
+                    <div class="monitor-status-item">
+                        <span>📅 今日</span>
+                        <strong id="monitorToday">--</strong>
+                    </div>
+                    <div class="monitor-status-item">
+                        <span>🔄 最后更新</span>
+                        <strong id="monitorUpdate">刚刚</strong>
+                    </div>
+                </div>
+
+                <!-- 核心数据卡片 -->
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card stat-card-monitor">
+                        <div class="stat-top">
+                            <div class="stat-label">内容产出</div>
+                            <div class="stat-trend" id="contentTrend">↑ 0%</div>
+                        </div>
+                        <div class="stat-value blue" id="statContent">0</div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill blue" id="contentBar" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-monitor">
+                        <div class="stat-top">
+                            <div class="stat-label">客户总数</div>
+                            <div class="stat-trend" id="customerTrend">↑ 0%</div>
+                        </div>
+                        <div class="stat-value" id="statCustomer">0</div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" id="customerBar" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-monitor">
+                        <div class="stat-top">
+                            <div class="stat-label">待发布</div>
+                            <div class="stat-trend" id="pendingTrend">--</div>
+                        </div>
+                        <div class="stat-value orange" id="statPending">0</div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill orange" id="pendingBar" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-monitor">
+                        <div class="stat-top">
+                            <div class="stat-label">已成交</div>
+                            <div class="stat-trend" id="closedTrend">↑ 0%</div>
+                        </div>
+                        <div class="stat-value green" id="statClosed">0</div>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill green" id="closedBar" style="width:0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 监控面板：双栏布局 -->
+                <div class="monitor-row">
+                    <!-- 内容产出来源分布 -->
+                    <div class="card monitor-card">
+                        <div class="card-title monitor-title">
+                            <span>📊 内容产出分布</span>
+                            <span class="monitor-badge" id="contentTotalBadge">共 0 篇</span>
+                        </div>
+                        <div class="platform-bars" id="platformBars">
+                            <div class="empty-state" style="padding:30px 0;">
+                                <div class="empty-state-icon" style="font-size:32px;">📊</div>
+                                <p>暂无数据</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 客户转化漏斗 -->
+                    <div class="card monitor-card">
+                        <div class="card-title monitor-title">
+                            <span>🎯 客户转化漏斗</span>
+                            <span class="monitor-badge" id="funnelBadge">转化率 0%</span>
+                        </div>
+                        <div class="funnel-chart" id="funnelChart">
+                            <div class="funnel-step" data-step="1">
+                                <div class="funnel-bar" id="funnelPotential" style="width:0%">
+                                    <span class="funnel-label">潜在</span>
+                                    <span class="funnel-count" id="countPotential">0</span>
+                                </div>
+                            </div>
+                            <div class="funnel-step" data-step="2">
+                                <div class="funnel-bar" id="funnelFollowing" style="width:0%">
+                                    <span class="funnel-label">跟进中</span>
+                                    <span class="funnel-count" id="countFollowing">0</span>
+                                </div>
+                            </div>
+                            <div class="funnel-step" data-step="3">
+                                <div class="funnel-bar" id="funnelIntention" style="width:0%">
+                                    <span class="funnel-label">意向</span>
+                                    <span class="funnel-count" id="countIntention">0</span>
+                                </div>
+                            </div>
+                            <div class="funnel-step" data-step="4">
+                                <div class="funnel-bar" id="funnelClosed" style="width:0%">
+                                    <span class="funnel-label">成交</span>
+                                    <span class="funnel-count" id="countClosedFunnel">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 监控面板：第二行 -->
+                <div class="monitor-row">
+                    <!-- 发布计划完成进度 -->
+                    <div class="card monitor-card">
+                        <div class="card-title monitor-title">
+                            <span>📅 发布计划进度</span>
+                            <span class="monitor-badge" id="scheduleBadge">0%</span>
+                        </div>
+                        <div class="schedule-ring-wrapper">
+                            <div class="schedule-ring" id="scheduleRing">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="ring-bg" cx="60" cy="60" r="50"/>
+                                    <circle class="ring-progress" id="scheduleProgress" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+                                </svg>
+                                <div class="ring-text" id="ringText">0%</div>
+                            </div>
+                            <div class="schedule-legend">
+                                <div class="legend-item">
+                                    <div class="legend-dot orange"></div>
+                                    <span>待发布 <strong id="legendPending">0</strong></span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-dot green"></div>
+                                    <span>已发布 <strong id="legendPublished">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最近7天内容趋势 -->
+                    <div class="card monitor-card">
+                        <div class="card-title monitor-title">
+                            <span>📈 近7天内容趋势</span>
+                            <span class="monitor-badge" id="weeklyTrendBadge">周均 0</span>
+                        </div>
+                        <div class="trend-chart" id="trendChart">
+                            <div class="trend-bars" id="trendBars"></div>
+                            <div class="trend-labels" id="trendLabels"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 实时监控告警栏 -->
+                <div class="card monitor-alert-card" id="alertCard" style="display:none;">
+                    <div class="card-title monitor-title">
+                        <span>⚠️ 需要关注</span>
+                    </div>
+                    <div class="alert-list" id="alertList"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">快速入口</div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <button class="btn btn-primary" onclick="switchPage('content')">✍️ 写内容</button>
+                        <button class="btn btn-secondary" onclick="switchPage('customers')">👥 加客户</button>
+                        <button class="btn btn-secondary" onclick="switchPage('schedule')">📅 排计划</button>
+                        <button class="btn btn-secondary" onclick="switchPage('advice')">💡 看建议</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== Content Generation ========== -->
+            <section class="page" id="content">
+                <div class="page-header">
+                    <h1>内容生成</h1>
+                    <p>选一个平台，输入主题，30秒出初稿</p>
+                </div>
+                <div class="card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>平台</label>
+                            <select id="contentPlatform">
+                                <option value="公众号">公众号</option>
+                                <option value="小红书">小红书</option>
+                                <option value="抖音">抖音</option>
+                                <option value="知乎">知乎</option>
+                                <option value="商务邮件">商务邮件</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>语气</label>
+                            <select id="contentTone">
+                                <option value="专业">专业</option>
+                                <option value="轻松">轻松</option>
+                                <option value="犀利">犀利</option>
+                                <option value="温暖">温暖</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>主题</label>
+                        <input type="text" id="contentTopic" placeholder="例如：AI营销工具推荐">
+                    </div>
+                    <button class="btn btn-primary" onclick="generateContent()">
+                        <span>✨</span> 生成内容
+                    </button>
+                    <div class="result-box" id="contentResult" style="display:none;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                            <h4>生成结果</h4>
+                            <button class="btn btn-sm btn-secondary" onclick="copyContent()">📋 复制</button>
+                        </div>
+                        <div id="contentResultText"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">历史记录</div>
+                    <div id="contentHistory">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📝</div>
+                            <h3>暂无记录</h3>
+                            <p>生成内容后会自动保存到这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== SEO Analysis ========== -->
+            <section class="page" id="seo">
+                <div class="page-header">
+                    <h1>SEO分析</h1>
+                    <p>输入关键词，AI帮你分析意图、难度、长尾词</p>
+                </div>
+                <div class="card">
+                    <div class="form-group">
+                        <label>关键词</label>
+                        <input type="text" id="seoKeyword" placeholder="例如：AI营销">
+                    </div>
+                    <button class="btn btn-primary" onclick="analyzeSeo()">
+                        <span>🔍</span> 分析关键词
+                    </button>
+                    <div id="seoResult" style="display:none;margin-top:20px;">
+                        <div class="seo-item">
+                            <div class="seo-item-icon blue">🎯</div>
+                            <div class="seo-item-content">
+                                <h4>搜索意图</h4>
+                                <p id="seoIntent">-</p>
+                            </div>
+                        </div>
+                        <div class="seo-item">
+                            <div class="seo-item-icon green">📊</div>
+                            <div class="seo-item-content">
+                                <h4>竞争难度</h4>
+                                <p id="seoDifficulty">-</p>
+                            </div>
+                        </div>
+                        <div class="seo-item">
+                            <div class="seo-item-icon orange">🔑</div>
+                            <div class="seo-item-content">
+                                <h4>长尾词</h4>
+                                <p id="seoLongtail">-</p>
+                            </div>
+                        </div>
+                        <div class="seo-item">
+                            <div class="seo-item-icon purple">💡</div>
+                            <div class="seo-item-content">
+                                <h4>内容方向</h4>
+                                <p id="seoDirection">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">分析历史</div>
+                    <div id="seoHistory">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <h3>暂无分析记录</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== Customer Management ========== -->
+            <section class="page" id="customers">
+                <div class="page-header">
+                    <h1>客户管理</h1>
+                    <p>名字、状态、跟进记录，够用就好</p>
+                </div>
+                <div class="card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名</label>
+                            <input type="text" id="customerName" placeholder="客户姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>状态</label>
+                            <select id="customerStatus">
+                                <option value="潜在">潜在</option>
+                                <option value="跟进中">跟进中</option>
+                                <option value="意向">意向</option>
+                                <option value="成交">成交</option>
+                                <option value="无效">无效</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>备注</label>
+                        <textarea id="customerNotes" placeholder="客户来源、需求简述..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="addCustomer()">➕ 添加客户</button>
+                </div>
+                <div class="card">
+                    <div class="card-title">客户列表</div>
+                    <div id="customerList">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">👥</div>
+                            <h3>暂无客户</h3>
+                            <p>添加客户后在这里管理</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== Publish Schedule ========== -->
+            <section class="page" id="schedule">
+                <div class="page-header">
+                    <h1>发布计划</h1>
+                    <p>提前排好内容，到点提醒，不再焦虑</p>
+                </div>
+                <div class="card">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>平台</label>
+                            <select id="schedulePlatform">
+                                <option value="公众号">公众号</option>
+                                <option value="小红书">小红书</option>
+                                <option value="抖音">抖音</option>
+                                <option value="知乎">知乎</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>计划日期</label>
+                            <input type="date" id="scheduleDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>主题</label>
+                        <input type="text" id="scheduleTopic" placeholder="发布内容主题">
+                    </div>
+                    <button class="btn btn-primary" onclick="addSchedule()">📅 添加计划</button>
+                </div>
+                <div class="card">
+                    <div class="card-title">排期表</div>
+                    <div id="scheduleList">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📅</div>
+                            <h3>暂无计划</h3>
+                            <p>添加发布计划后会显示在这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== AI Marketing Advice ========== -->
+            <section class="page" id="advice">
+                <div class="page-header">
+                    <h1>AI营销建议</h1>
+                    <p>把数据丢给AI，让它告诉你该做什么</p>
+                </div>
+                <div class="card">
+                    <button class="btn btn-primary" onclick="loadAdvice()">
+                        <span id="adviceLoading" style="display:none;" class="loading"></span>
+                        <span id="adviceBtnText">💡 获取AI建议</span>
+                    </button>
+                    <div class="advice-card" id="adviceResult" style="display:none;margin-top:20px;">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Followup Modal -->
+    <div class="modal-backdrop" id="followupModal">
+        <div class="modal">
+            <h3>跟进记录</h3>
+            <div id="followupList" style="margin-bottom:20px;max-height:300px;overflow-y:auto;"></div>
+            <div class="form-group">
+                <label>新增跟进</label>
+                <textarea id="followupInput" placeholder="今天聊了什么？"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">关闭</button>
+                <button class="btn btn-primary" onclick="addFollowup()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
